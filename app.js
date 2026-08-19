@@ -21,7 +21,7 @@ function initBootScreen() {
 
   let step = 0;
   const total = bootLines.length;
-  const lineInterval = 350; // Total duration ~3.3 seconds
+  const lineInterval = 200; 
 
   const interval = setInterval(() => {
     if (step < total) {
@@ -592,32 +592,22 @@ document.addEventListener('DOMContentLoaded', () => {
   renderProjects();
   initMobileMenu();
 
-  const stack4=document.querySelector("#stack-4");
-    const cards=document.querySelectorAll("#stack-4 .explore-card");
+  const stacksWithCards = document.querySelectorAll("#stack-3, #beyond-code");
+  
+  const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          const cards = entry.target.querySelectorAll(".explore-card");
+          cards.forEach((card, index) => {
+              setTimeout(() => {
+                  card.classList.add("show");
+              }, index * 250);
+          });
+          observer.unobserve(entry.target);
+      });
+  }, {
+      threshold: .1
+  });
 
-    const observer=new IntersectionObserver((entries)=>{
-
-        entries.forEach(entry=>{
-
-            if(!entry.isIntersecting) return;
-
-            cards.forEach((card,index)=>{
-
-                setTimeout(()=>{
-
-                    card.classList.add("show");
-
-                },index*250);
-
-            });
-
-            observer.disconnect();
-
-        });
-
-    },{
-        threshold: .1
-    });
-
-    if(stack4) observer.observe(stack4);
+  stacksWithCards.forEach(stack => observer.observe(stack));
 });
