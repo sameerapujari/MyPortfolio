@@ -1,9 +1,4 @@
-/* ==========================================================================
-   HANDCRAFTED DIGITAL WORKSPACE - JAVASCRIPT APPLICATION LOGIC
-   Sameera Personal Portfolio
-   ========================================================================== */
-
-// --- 1. PREMIUM WORKSPACE LOADING SCREEN (3-4 SEC DURATION) ---
+//  WORKSPACE LOADING SCREEN (3-4 SEC DURATION)
 const bootLines = [
   "Initializing Workspace...",
   "Loading Projects...",
@@ -174,33 +169,62 @@ function initCanvasBackground() {
   render();
 }
 
-// --- 4. PROJECTS DATA WITH HONEST CANDIDATE LABELS ---
+// 4. PROJECTS DATA 
 const projectsData = [
   {
-    id: 'routepay',
-    title: 'RoutePay',
-    type: 'Personal Project',
-    tag: 'Payment Routing Engine',
-desc: 'Payment routing service built with Node.js and Express featuring idempotency, failover, and circuit breaker patterns.',
-learned: 'Learned how idempotency keys and circuit breakers help make payment systems more reliable.',
-    visibleStack: ['Node.js', 'Express', 'Redis', 'MySQL'],
-    githubUrl: 'https://github.com',
-    caseStudy: {
-overview: 'A backend project simulating how payment gateways handle retries, failures, and duplicate requests.',
-      problem: 'Preventing double charging when an upstream payment gateway times out before returning 200 OK.',
-      architectureNodes: ['Client Req', 'Express Gateway', 'Redis Lock Check', 'Circuit Breaker', 'Payment Gateway A/B'],
-      apiEndpoint: 'POST /v1/payments',
-      apiReq: `{\n  "amount": 2500,\n  "currency": "USD",\n  "idempotencyKey": "req_pay_9981x"\n}`,
-      apiRes: `{\n  "paymentId": "pay_tx_7721",\n  "status": "COMPLETED"\n}`,
-dbSchema: 'MySQL stores payment records while Redis maintains temporary idempotency locks.',
-      challenges: {
-    problem: 'Handling gateway timeouts without processing duplicate payments.',
-    firstAttempt: 'Retried failed payment requests immediately.',
-    whyFailed: 'A timeout did not always mean the payment had failed, leading to duplicate requests.',
-    finalSolution: 'Added Redis idempotency locks before forwarding requests to payment gateways.'
+  id: 'urlshortener',
+  title: 'URL Shortener',
+  type: 'Personal Project',
+  tag: 'URL Management Service',
+
+  desc: 'Built a URL shortening service using Node.js, Express, and PostgreSQL to generate unique short links, handle URL redirection, validate user inputs, and track link clicks.',
+
+  learned: 'Learned REST API development, relational database design, unique identifier generation, HTTP redirects, input validation, and backend error handling.',
+
+  visibleStack: ['Node.js', 'Express', 'PostgreSQL', 'JavaScript'],
+
+  githubUrl: 'https://github.com/YOUR_USERNAME/url-shortener',
+
+  caseStudy: {
+    overview: 'A backend service that converts long URLs into short, shareable links and redirects users to their original destinations.',
+
+    problem: 'Long URLs are difficult to share and manage. The application provides compact links while maintaining the mapping to their original URLs.',
+
+    architectureNodes: [
+      'Client / Postman',
+      'Express API',
+      'URL Controller',
+      'URL Service',
+      'PostgreSQL Database'
+    ],
+
+    apiEndpoint: 'POST /api/urls',
+
+    apiReq: `{
+  "originalUrl": "https://www.github.com/openai"
+}`,
+
+    apiRes: `{
+  "success": true,
+  "shortCode": "aB12xY",
+  "shortUrl": "http://localhost:3000/aB12xY"
+}`,
+
+    dbSchema: 'PostgreSQL stores URL mappings, including the original URL, unique short code, click count, and creation timestamp. The short code is protected by a UNIQUE constraint.',
+
+    challenges: {
+      problem: 'Generating unique short codes and ensuring that each shortened URL redirects to the correct original destination.',
+
+      firstAttempt: 'Generate short codes and store their mappings in the database.',
+
+      whyFailed: 'Randomly generated codes can collide with existing codes, potentially causing incorrect URL mappings.',
+
+      finalSolution: 'Use unique database constraints and collision handling to ensure that every generated short code maps to exactly one original URL.'
+    },
+
+    learnings: 'Next, I would explore Redis caching for faster URL lookups, rate limiting to prevent abuse, URL expiration, and analytics for tracking link usage.'
+  }
 },
-learnings: 'Next, I would explore message queues, the Outbox Pattern, and asynchronous payment processing.'    }
-  },
   {
     id: 'stackread',
     title: 'Stackread',
